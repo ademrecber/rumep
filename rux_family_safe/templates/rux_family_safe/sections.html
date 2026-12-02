@@ -1,5 +1,7 @@
 {% for heading, text in sections %}
+{% if not skip_first or not forloop.first %}
 <section class="document-section" id="section-{{ forloop.counter }}">
   <h2>{{ heading }}</h2><p>{{ text }}</p>
 </section>
+{% endif %}
 {% endfor %}

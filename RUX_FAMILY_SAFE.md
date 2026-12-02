@@ -1,5 +1,11 @@
 # Rux Family Safe web alanı — 3 Aralık 2026
 
+3 Aralık düzenleme: asıl silme yolu Ayarlar → Profil → Hesabı sil olarak öne
+alındı. Web alanı kuralları açıklar; uygulamaya erişemeyenlerin başvuru yolu
+alternatif olarak korunur. Google Play yalnız uygulamaya geri yönlendiren bir
+web sayfasını yeterli görmez; destek e-postası kabul edilen yollardandır:
+https://support.google.com/googleplay/android-developer/answer/13327111
+
 Mevcut Rumep Django/Railway yayınına `rux_family_safe` adlı bağımsız public
 uygulama eklendi. Model, migration, veritabanı bağlantısı, Redis, worker,
 harita SDK'sı, analytics, ek sunucu veya ücretli kaynak eklenmedi.

@@ -124,6 +124,16 @@ class RuxPublicSiteTest(SimpleTestCase):
         self.assertNotIn('<script>alert', response.content.decode())
         self.assertIn('&lt;script&gt;', response.content.decode())
 
+    def test_in_app_deletion_is_primary_and_external_request_remains_available(self):
+        for language, primary, secondary in [
+            ('tr', 'Hesabını uygulamadan sil', 'Uygulamaya erişemiyor musun?'),
+            ('en', 'Delete your account in the app', 'Cannot access the app?'),
+        ]:
+            html = self.client.get(self.url, {'lang': language}).content.decode()
+            self.assertLess(html.index(primary), html.index(secondary))
+            self.assertIn('app-deletion-title', html)
+            self.assertIn('info@rumep.net', html)
+
     def test_home_keeps_spor_assets_and_links_to_rux(self):
         html = self.client.get('/').content.decode()
         self.assertIn('/rux-family-safe/', html)
