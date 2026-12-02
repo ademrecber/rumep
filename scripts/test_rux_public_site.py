@@ -116,6 +116,7 @@ class RuxPublicSiteTest(SimpleTestCase):
         self.assertNotIn('<form', html)
         self.assertIn('mailto:info@rumep.net?subject=Rux', html)
         self.assertIn('Silme talebi e-postası hazırla', html)
+        self.assertIn('subject=Rux%20Family%20Safe', html)
         self.assertEqual(len(mail.outbox), 0)
 
     def test_form_data_is_escaped_on_error(self):

@@ -1,6 +1,6 @@
 """Render public documents and send requests through the existing SMTP service."""
 import logging
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from django.conf import settings
 from django.core.cache import cache
 from django.core.mail import EmailMessage
@@ -48,7 +48,7 @@ def deletion(request):
     data['deletion_mailto'] = 'mailto:info@rumep.net?' + urlencode({
         'subject': 'Rux Family Safe — account deletion',
         'body': data['ui']['mail_body'],
-    })
+    }, quote_via=quote)
     oversized = int(request.META.get('CONTENT_LENGTH') or 0) > 8192
     form = DeletionRequestForm(
         request.POST if request.method == 'POST' and not oversized else None, language=language)
