@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     # 'social_django',
     'csp',
     'main',
+    'rux_family_safe',
 ]
 
 MIDDLEWARE = [

@@ -1,8 +1,9 @@
-from django.urls import path
+from django.urls import path, include
 from django.views.generic import TemplateView
 from .views import views
 
 urlpatterns = [
+    path('rux-family-safe/', include('rux_family_safe.urls')),
     path('rumep-spor/terms-of-use/', TemplateView.as_view(template_name='rumep-spor/terms.html'), name='rumep_spor_terms'),
     path('rumep-spor/data-deletion/', TemplateView.as_view(template_name='rumep-spor/data.html'), name='rumep_spor_data'),
     path('', views.landing_page, name='landing_page'),

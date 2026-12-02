@@ -1,0 +1,41 @@
+{% extends 'rux_family_safe/base.html' %}
+{% block content %}
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <span class="eyebrow">RUX FAMILY SAFE</span>
+    <h1 id="hero-title">{{ ui.hero_title }}<br><em>{{ ui.hero_accent }}</em></h1>
+    <p class="intro">{{ ui.hero_text }}</p>
+    <div class="actions"><a class="button primary" href="#how">{{ ui.hero_action }}</a><a class="quiet-link" href="{% url 'rux_family_safe:privacy' %}{{ language_query }}">{{ ui.hero_secondary }}</a></div>
+    <p class="availability">{{ ui.availability }}</p>
+  </div>
+  <aside class="connection-panel" aria-labelledby="connection-title">
+    <div class="panel-mark"><svg class="icon" aria-hidden="true"><use href="#rux-shield"/></svg></div>
+    <span class="eyebrow">{{ ui.aside_label }}</span>
+    <h2 id="connection-title">{{ ui.aside_title }}</h2>
+    <p>{{ ui.aside_text }}</p>
+    <div class="flow">
+      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pulse"/></svg></span><div><h3>{{ ui.flow_1 }}</h3><p>{{ ui.flow_1_text }}</p></div></div>
+      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pin"/></svg></span><div><h3>{{ ui.flow_2 }}</h3><p>{{ ui.flow_2_text }}</p></div></div>
+      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-map"/></svg></span><div><h3>{{ ui.flow_3 }}</h3><p>{{ ui.flow_3_text }}</p></div></div>
+    </div>
+  </aside>
+</section>
+<section id="how" class="section wrap" aria-labelledby="features-title">
+  <span class="eyebrow">{{ ui.features_label }}</span><h2 id="features-title">{{ ui.features_title }}</h2>
+  <div class="features">
+    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-people"/></svg></span><h3>{{ ui.feature_1 }}</h3><p>{{ ui.feature_1_text }}</p></article>
+    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-map"/></svg></span><h3>{{ ui.feature_2 }}</h3><p>{{ ui.feature_2_text }}</p></article>
+    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-check"/></svg></span><h3>{{ ui.feature_3 }}</h3><p>{{ ui.feature_3_text }}</p></article>
+  </div>
+</section>
+<section class="section wrap"><div class="safety-note"><svg class="icon" aria-hidden="true"><use href="#rux-info"/></svg><div><h2>{{ ui.safety_title }}</h2><p>{{ ui.safety_text }}</p><a class="quiet-link" href="{% url 'rux_family_safe:support' %}{{ language_query }}">{{ ui.support }}</a></div></div></section>
+<section class="section wrap" aria-labelledby="documents-title">
+  <span class="eyebrow">{{ ui.legal }}</span><h2 id="documents-title">{{ ui.documents_title }}</h2>
+  <div class="document-links">
+    <a href="{% url 'rux_family_safe:privacy' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-shield"/></svg><h3>{{ ui.privacy }}</h3><p>{{ ui.privacy_description }}</p></a>
+    <a href="{% url 'rux_family_safe:terms' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-file"/></svg><h3>{{ ui.terms }}</h3><p>{{ ui.terms_description }}</p></a>
+    <a href="{% url 'rux_family_safe:subscriptions' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-star"/></svg><h3>{{ ui.subscriptions }}</h3><p>{{ ui.subscriptions_description }}</p></a>
+    <a href="{% url 'rux_family_safe:deletion' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-trash"/></svg><h3>{{ ui.deletion }}</h3><p>{{ ui.deletion_description }}</p></a>
+  </div>
+</section>
+{% endblock %}

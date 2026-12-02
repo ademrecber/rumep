@@ -8,7 +8,7 @@ DEBUG = False
 ALLOWED_HOSTS = ['rumep.net', 'www.rumep.net', '.up.railway.app', 'localhost', '127.0.0.1', 'testserver']
 ROOT_URLCONF = 'rumep.public_urls'
 WSGI_APPLICATION = 'rumep.public_wsgi.application'
-INSTALLED_APPS = ['django.contrib.staticfiles', 'django.contrib.messages']
+INSTALLED_APPS = ['django.contrib.staticfiles', 'django.contrib.messages', 'rux_family_safe']
 DATABASES = {'default': {'ENGINE': 'django.db.backends.dummy'}}
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

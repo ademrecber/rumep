@@ -1,0 +1,21 @@
+{% extends 'rux_family_safe/base.html' %}
+{% block content %}
+<article class="document wrap">
+  {% include 'rux_family_safe/document_header.html' %}
+  <div class="document-layout">
+    <nav class="contents" aria-label="{{ ui.contents }}"><strong>{{ ui.contents }}</strong>
+      {% for heading, text in sections %}<a href="#section-{{ forloop.counter }}">{{ heading }}</a>{% endfor %}
+    </nav>
+    <div class="document-body">
+      {% include 'rux_family_safe/sections.html' %}
+      {% if document == 'subscriptions' %}
+      <div class="actions"><a class="button primary" href="https://play.google.com/store/account/subscriptions">Google Play</a><a class="button primary" href="https://apps.apple.com/account/subscriptions">App Store</a></div>
+      {% endif %}
+      {% if document == 'privacy' %}
+      <div class="actions"><a class="quiet-link" href="https://firebase.google.com/support/privacy">Firebase</a><a class="quiet-link" href="https://policies.google.com/privacy">Google</a><a class="quiet-link" href="https://railway.com/legal/privacy">Railway</a></div>
+      {% endif %}
+      <div class="contact-strip"><svg class="icon" aria-hidden="true"><use href="#rux-mail"/></svg><div><span>{{ ui.email_label }}</span><a href="mailto:info@rumep.net">info@rumep.net</a></div></div>
+    </div>
+  </div>
+</article>
+{% endblock %}

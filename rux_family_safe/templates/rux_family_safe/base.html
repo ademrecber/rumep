@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111918">
+  <meta name="description" content="{{ description }}">
+  <title>{{ title }} · Rux Family Safe</title>
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="tr" href="https://rumep.net{{ alternate_tr }}">
+  <link rel="alternate" hreflang="en" href="https://rumep.net{{ alternate_en }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }} · Rux Family Safe">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% include 'main/favicon.html' %}
+  <link rel="stylesheet" href="{% static 'rux-family-safe/site.css' %}?v=1">
+</head>
+<body>
+{% include 'rux_family_safe/icons.html' %}
+<a class="skip" href="#content">{{ ui.skip }}</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}">Rux<span>Family Safe</span></a>
+  <nav aria-label="{{ ui.home }}">
+    <a href="/">Rumep</a>
+    <a href="{% url 'rux_family_safe:home' %}{{ language_query }}#how">{{ ui.discover }}</a>
+    <a href="{% url 'rux_family_safe:support' %}{{ language_query }}">{{ ui.support }}</a>
+    <span class="language-switch" aria-label="Language / Dil">
+      <a href="{{ alternate_tr }}" lang="tr" {% if language == 'tr' %}aria-current="true"{% endif %}>TR</a>
+      <a href="{{ alternate_en }}" lang="en" {% if language == 'en' %}aria-current="true"{% endif %}>EN</a>
+    </span>
+  </nav>
+</header>
+<main id="content">{% block content %}{% endblock %}</main>
+<footer class="site-footer wrap">
+  <div><a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}">Rux<span>Family Safe</span></a><p>{{ ui.footer }}</p></div>
+  <nav aria-label="{{ ui.legal }}">
+    <a href="{% url 'rux_family_safe:privacy' %}{{ language_query }}">{{ ui.privacy }}</a>
+    <a href="{% url 'rux_family_safe:terms' %}{{ language_query }}">{{ ui.terms }}</a>
+    <a href="{% url 'rux_family_safe:subscriptions' %}{{ language_query }}">{{ ui.subscriptions }}</a>
+    <a href="{% url 'rux_family_safe:deletion' %}{{ language_query }}">{{ ui.deletion }}</a>
+    <a href="{% url 'rux_family_safe:support' %}{{ language_query }}">{{ ui.support }}</a>
+  </nav>
+  <div class="footer-bottom"><span>© {% now 'Y' %} Rumep · {{ ui.publisher }}</span><a href="mailto:info@rumep.net">info@rumep.net</a></div>
+</footer>
+</body>
+</html>

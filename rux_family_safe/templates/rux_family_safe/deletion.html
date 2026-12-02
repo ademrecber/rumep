@@ -1,0 +1,29 @@
+{% extends 'rux_family_safe/base.html' %}
+{% block content %}
+<article class="document wrap">
+  {% include 'rux_family_safe/document_header.html' %}
+  <div class="deletion-layout">
+    <div class="document-body">{% include 'rux_family_safe/sections.html' %}</div>
+    <section class="request-panel" aria-labelledby="request-title">
+      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-trash"/></svg></span>
+      <h2 id="request-title">{% if email_configured %}{{ ui.form_title }}{% else %}{{ ui.email_title }}{% endif %}</h2>
+      {% if email_configured %}<p>{{ ui.form_text }}</p>
+      {% if sent %}<p class="success" role="status"><svg class="icon" aria-hidden="true"><use href="#rux-check"/></svg>{{ ui.sent }}</p>{% endif %}
+      <form method="post" action="{% url 'rux_family_safe:deletion' %}{{ language_query }}">
+        {% csrf_token %}{{ form.website }}
+        {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="field"><label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="field"><label for="{{ form.details.id_for_label }}">{{ form.details.label }}</label>{{ form.details }}{{ form.details.errors }}</div>
+        <div class="checkbox">{{ form.confirm }}<label for="{{ form.confirm.id_for_label }}">{{ form.confirm.label }}</label></div>{{ form.confirm.errors }}
+        <p class="form-hint">{{ ui.form_hint }}</p>
+        <button class="button primary" type="submit">{{ ui.send }}</button>
+      </form>
+      {% else %}
+      <p>{{ ui.email_text }}</p><p class="form-hint">{{ ui.form_hint }}</p>
+      <a class="button primary" href="{{ deletion_mailto }}">{{ ui.send_email }}</a>
+      {% endif %}
+      <div class="contact-strip"><svg class="icon" aria-hidden="true"><use href="#rux-mail"/></svg><a href="mailto:info@rumep.net?subject=Rux%20Family%20Safe%20account%20deletion">info@rumep.net</a></div>
+    </section>
+  </div>
+</article>
+{% endblock %}
