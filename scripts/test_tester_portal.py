@@ -37,7 +37,7 @@ class PortalTests(SimpleTestCase):
                 self.assertContains(r, '15')
                 self.assertNotContains(r, '<script')
                 self.assertIn('no-store', r['Cache-Control'])
-                self.assertEqual(r['Referrer-Policy'], 'no-referrer')
+                self.assertEqual(r['Referrer-Policy'], 'same-origin')
 
     def test_pending_receipt_and_repeat_added_redirect(self, apps):
         with patch('tester_portal.gateway.call', return_value={'status': 'pending'}) as call:

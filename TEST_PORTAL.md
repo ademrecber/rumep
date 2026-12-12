@@ -54,3 +54,22 @@ new cookies can reset it, so the persistent global quota and honeypot remain.
 6 portal + 15 Rux + 3 public tests passed, including two clients behind the same
 proxy and rejection of a tampered cookie. Public TR/EN notices explain the cookie
 and pseudonymous counter. Other apps and legacy data remain separate.
+
+## 12 December — Browser CSRF correction
+
+A real Chrome form POST reproduced403: the old no-referrer policy made Origin
+null and removed Referer. Prior requests-based checks explicitly supplied a
+Referer, so they did not prove native browser submission. The page now uses
+same-origin: source data stays on same-origin form submissions, while external
+links still use noreferrer and receive no referrer. CSRF is NOT disabled.
+
+A portal-only CSRF failure view rotates the token and renders a fresh form with
+escaped submitted email/app/consent. It returns403 and never calls the intake
+service. The user can review and explicitly retry without losing their fields;
+other site's CSRF failures retain Django's default handling. Foreign origins,
+missing/wrong tokens and stale null origins remain unable to write.
+
+27 website tests passed: three new real-middleware HTTPS regressions plus the
+existing24. Native browser success after deployment is checked separately using
+only a synthetic application, which is then removed by exact identifier.
+Reference: https://docs.djangoproject.com/en/5.2/ref/csrf/#removing-the-referer-header

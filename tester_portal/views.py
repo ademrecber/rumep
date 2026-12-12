@@ -18,7 +18,7 @@ class ApplicationForm(forms.Form):
 
 
 @require_http_methods(['GET', 'POST', 'HEAD'])
-def join(request):
+def join(request, csrf_failed=False):
     language = 'en' if request.GET.get('lang') == 'en' else 'tr'
     ui = COPY[language]
     client_key = request.get_signed_cookie('rumep_test_client', default='', max_age=604800)
@@ -37,7 +37,9 @@ def join(request):
     app = next((a for a in apps if a['id'] == selected), None)
     form = ApplicationForm(posted)
     form.fields['app'].choices = [(a['id'], a['name']) for a in apps]
-    if oversized:
+    if csrf_failed:
+        error, status = ui['csrf_refresh'], 403
+    elif oversized:
         error, status = ui['invalid'], 413
     elif request.method == 'POST' and apps:
         if form.is_valid() and not form.cleaned_data['website'] and not new_client:
@@ -64,7 +66,7 @@ def join(request):
                 error, status = ui['error'], 503
         else:
             error, status = ui['invalid'], 400
-    sent = request.GET.get('sent') == '1' and request.get_signed_cookie(
+    sent = not error and request.GET.get('sent') == '1' and request.get_signed_cookie(
         'rumep_test_receipt', default='', max_age=600) == selected
     if sent:
         message = ui['pending']
@@ -82,7 +84,7 @@ def join(request):
 
 def private(response):
     patch_cache_control(response, private=True, no_store=True)
-    response['Referrer-Policy'] = 'no-referrer'
+    response['Referrer-Policy'] = 'same-origin'
     response['X-Robots-Tag'] = 'noindex, nofollow'
     response['X-Frame-Options'] = 'DENY'
     response['X-Content-Type-Options'] = 'nosniff'
