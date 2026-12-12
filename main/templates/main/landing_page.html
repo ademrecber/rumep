@@ -1,10 +1,12 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block title %}Fikirden uygulamaya{% endblock %}
+{% block meta_description %}Rumep Spor ve Rux Family Safe: bağımsız geliştirdiğimiz uygulamaları keşfet, Rux’un ücretsiz Android testine katıl.{% endblock %}
 {% block body_class %}rumep-studio{% endblock %}
 {% block extra_css %}
 <link rel="preload" as="image" href="{% static 'main/images/studio-hero.webp' %}">
 <link rel="stylesheet" href="{% static 'main/css/home.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'rux-family-safe/home-card.css' %}?v=1">
 {% endblock %}
 {% block content %}
 <div class="home-wrap">
@@ -23,12 +25,12 @@
 </section>
 <section id="projects" class="app-section" aria-labelledby="apps-title">
 <div class="section-heading"><div><span class="studio-label">ÜRETTİKLERİMİZ</span><h2 id="apps-title">Küçük bir fikir.<br>Bambaşka bir dünya.</h2></div><p>Rumep Spor ve Rux Family Safe.<br>Farklı ihtiyaçlar, aynı özen.</p></div>
-<div class="app-grid">
+<div class="app-grid app-grid--products">
 <article class="featured-app">
 <div class="app-art"><span class="app-status"><span class="status-dot"></span> GOOGLE PLAY’DE YAYINDA</span><span class="art-word" aria-hidden="true">OYUNUN<br>İÇİNDE KAL.</span><img class="app-phone" src="{% static 'rumep-spor/screen-1.webp' %}" alt="Rumep Spor sezon özeti ve maç takibi ekranı" width="720" height="1489" fetchpriority="high"><span class="art-category">SPOR / ANDROID</span></div>
 <div class="app-info"><div class="app-identity"><img src="{% static 'rumep-spor/app-icon.png' %}" width="56" height="56" alt=""><div><h3>Rumep Spor</h3><span>Takımının heyecanı, cebinde.</span></div></div><p>Amedspor taraftarları için maç takibi, sezon analizleri ve duvar kâğıtları. Taraftarlığın her anını tek bir yerde keşfet.</p><div class="app-tags"><span>Maç merkezi</span><span>Canlı takip</span><span>Analizler</span></div><div class="app-links"><a href="{% url 'rumep_spor' %}">Uygulamayı keşfet <span aria-hidden="true">↗</span></a><a class="store-link" href="https://play.google.com/store/apps/details?id=net.rumep.spor"><svg viewBox="0 0 24 26" width="16" height="18" aria-hidden="true"><path fill="#32bbff" d="M1 1 14 13 1 25Z"/><path fill="#00d26a" d="m1 1 16 9-3 3Z"/><path fill="#ffce00" d="m17 10 5 3-5 3-3-3Z"/><path fill="#ff435b" d="m1 25 13-12 3 3Z"/></svg> Google Play</a></div></div>
 </article>
-<article class="next-app"><div class="next-top"><span class="studio-label">AİLE / GÜVENLİK</span></div><div class="idea-art" aria-hidden="true"><span class="idea-orbit orbit-one"></span><span class="idea-orbit orbit-two"></span><span class="idea-core">✳</span></div><div class="next-copy"><span class="next-label">GELİŞTİRME AŞAMASINDA</span><h3>Rux Family Safe</h3><p>Sevdiklerinle bağlantıda kal. Aile ve arkadaş grupları, yardım çağrıları ve yetkili canlı konum paylaşımı bir arada.</p><a class="coming-label" href="{% url 'rux_family_safe:home' %}">Uygulamayı ve gizlilik bilgilerini keşfet</a></div></article>
+{% include 'rux_family_safe/home_card.html' %}
 </div>
 </section>
 <section class="studio-about"><span class="studio-label">RUMEP HAKKINDA</span><div><h2>Kullanmaktan keyif alacağımız<br>şeyler yapıyoruz.</h2><p>Sade tasarım, işe yarayan özellikler ve her gün biraz daha iyi bir deneyim. Ürettiğimiz her şeyin arkasındaki düşünce bu.</p><a href="{% url 'about' %}">Bizi biraz daha tanı <span aria-hidden="true">↗</span></a></div></section>

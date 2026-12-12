@@ -71,3 +71,17 @@ bilgilerin kontrolü ve Rux yedek saklama süresinin kesinleştirilmesi ayrı ka
 Mevcut metinlerde uygulanmamış yedek silme süresi, iOS yayını, mutlak güvenlik
 veya kesintisiz GPS garantisi uydurulmadı. İletişim ve yayıncı adları mevcut
 Rumep sitesi/Rux kaydından alındı; yeni bir tüzel kişi bilgisi varsayılmadı.
+
+## 12 Aralık 2026 — Ana sayfa ürün kartı
+
+Rux placeholder alanı Rumep Spor ile aynı featured-app / app-info yapısına
+geçti. İki ürün eşit kolon ve ortak alt eylem hizası kullanır; 850 px altında
+tek kolona iner. Mevcut onaylı Rux logosu ve demo ana ekranı WebP olarak eklendi
+(toplam yaklaşık 30 KB). Su yeşili arka plan, gerçek ekran, özellik etiketleri,
+kapalı Android test durumu ve ortak test portalına doğrudan bağlantı var.
+Spor görselleri/mağaza adresi korunur. Uygulama yayında gibi etiketlenmez.
+
+Yeni harita/API/DB/JS veya ücretli kaynak yok. İki yeni görsel lazy-load edilir,
+boyutları tanımlıdır. 24 web testi geçti; eski placeholder beklentisi yeni
+logo/ekran/test bağlantısı davranışına güncellendi. 320/390/768/1440 px gerçek
+headless Chrome önizlemesinde görseller yüklendi ve yatay taşma bulunmadı.

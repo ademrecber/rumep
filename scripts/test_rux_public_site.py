@@ -139,7 +139,11 @@ class RuxPublicSiteTest(SimpleTestCase):
         self.assertIn('/rux-family-safe/', html)
         self.assertIn('/static/rumep-spor/screen-1.webp', html)
         self.assertIn('net.rumep.spor', html)
-        self.assertIn('GELİŞTİRME AŞAMASINDA', html)
+        self.assertIn('/static/rux-family-safe/app-icon.webp', html)
+        self.assertIn('/static/rux-family-safe/home-screen.webp', html)
+        self.assertIn('/test-katilim/?app=rux-family-safe', html)
+        self.assertIn('Ücretsiz test et', html)
+        self.assertNotIn('GELİŞTİRME AŞAMASINDA', html)
 
     def test_every_internal_rux_link_resolves(self):
         paths = [reverse('rux_family_safe:' + key) for key in

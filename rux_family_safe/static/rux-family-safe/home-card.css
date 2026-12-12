@@ -1,0 +1,130 @@
+/* Product cards share the same hierarchy; Rux keeps its own mint identity. */
+.app-grid--products {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.app-grid--products .featured-app {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.app-grid--products .app-art {
+  flex-shrink: 0;
+}
+.app-grid--products .app-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.app-grid--products .app-tags {
+  margin-bottom: 24px;
+}
+.app-grid--products .app-links {
+  margin-top: auto;
+  min-height: 62px;
+}
+.rux-card {
+  background: #19251f;
+  border-color: #8ce4c31a;
+}
+.rux-card .rux-art {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 78% 60%, #316e59a0, transparent 65%),
+    linear-gradient(120deg, #10211b, #1b3c30);
+}
+.rux-art::before,
+.rux-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 390px;
+  height: 390px;
+  border: 1px solid #90e7c41c;
+  border-radius: 50%;
+  right: -85px;
+  top: 6px;
+}
+.rux-art::after {
+  width: 510px;
+  height: 510px;
+  top: -54px;
+  right: -145px;
+  border-color: #90e7c40c;
+}
+.rux-card .app-status {
+  background: #153328dc;
+  color: #a5efd2;
+  border-color: #83e6c234;
+  text-decoration: none;
+}
+.rux-card .status-dot {
+  background: #83e6c2;
+}
+.rux-card .art-word {
+  top: 114px;
+  left: 26px;
+  transform: none;
+  font-size: clamp(28px, 2.9vw, 40px);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #edf9f2;
+  letter-spacing: -.045em;
+}
+.rux-card .app-phone {
+  width: 180px;
+  top: 61px;
+  right: 30px;
+  transform: rotate(8deg);
+  border-color: #3a5b4d;
+  box-shadow: 0 22px 50px #06160dcc;
+}
+.rux-card .art-category {
+  color: #a7ceba;
+  font-size: 8px;
+  letter-spacing: .14em;
+}
+.rux-card .app-identity > img {
+  object-fit: cover;
+  border: 1px solid #83e6c226;
+}
+.rux-card .app-links > .rux-test-link {
+  color: #123a2b;
+  background: #83e6c2;
+  border-radius: 9px;
+  padding: 10px 13px;
+  gap: 14px;
+}
+.rux-test-link svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rux-card .app-links > .rux-test-link:hover {
+  background: #a5f0d4;
+  color: #123a2b;
+}
+.rux-card .rux-test-note {
+  margin: -8px 0 18px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #93b09f;
+}
+@media (max-width: 850px) {
+  .app-grid--products { grid-template-columns: 1fr; }
+  .rux-card .app-phone { width: 180px; right: 32px; top: 54px; }
+  .rux-card .art-word { font-size: 40px; }
+}
+@media (max-width: 640px) {
+  .rux-card .art-word { top: 116px; left: 22px; font-size: 28px; }
+  .rux-card .app-phone { width: 157px; right: -8px; top: 65px; }
+  .rux-card .app-links { gap: 12px; }
+  .rux-card .app-links > .rux-test-link { font-size: 12px; padding: 10px 12px; gap: 8px; }
+  .rux-card .app-links > .store-link { font-size: 11px; }
+  .rux-card .art-category { left: 22px; font-size: 7px; }
+}
+@media (max-width: 360px) {
+  .rux-card .art-word { left: 20px; font-size: 24px; }
+  .rux-card .app-phone { width: 142px; right: -25px; }
+  .rux-card .app-links { align-items: flex-start; flex-wrap: wrap; }
+}

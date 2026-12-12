@@ -1,0 +1,30 @@
+{% load static %}
+<article class="featured-app rux-card" aria-labelledby="rux-card-title">
+  <div class="app-art rux-art">
+    <a class="app-status" href="{% url 'tester_join' %}?app=rux-family-safe">
+      <span class="status-dot" aria-hidden="true"></span> ANDROID · KAPALI TEST
+    </a>
+    <span class="art-word" aria-hidden="true">BİRLİKTE.<br>DAHA GÜÇLÜ.</span>
+    <img class="app-phone" src="{% static 'rux-family-safe/home-screen.webp' %}"
+         alt="Rux Family Safe ana ekranı: Güvende değilim yardım düğmesi"
+         width="460" height="997" loading="lazy" decoding="async">
+    <span class="art-category">AİLE / ARKADAŞLAR / GÜVENLİK</span>
+  </div>
+  <div class="app-info">
+    <div class="app-identity">
+      <img src="{% static 'rux-family-safe/app-icon.webp' %}" width="56" height="56"
+           alt="Rux Family Safe logosu" loading="lazy" decoding="async">
+      <div><h3 id="rux-card-title">Rux Family Safe</h3><span>Sevdiklerinle bağlantıda kal.</span></div>
+    </div>
+    <p>Ailen ve arkadaşlarınla güven çemberini oluştur. İhtiyaç anında yardım çağrısı gönder, canlı konumunu yakınlarınla paylaş.</p>
+    <div class="app-tags"><span>Yardım çağrısı</span><span>Canlı konum</span><span>Güven çemberi</span></div>
+    <p class="rux-test-note">Test erişimin açılınca 15 gün Premium. Kart gerekmez.</p>
+    <div class="app-links">
+      <a class="rux-test-link" href="{% url 'tester_join' %}?app=rux-family-safe">
+        Ücretsiz test et
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="store-link" href="{% url 'rux_family_safe:home' %}">Uygulamayı keşfet <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>
