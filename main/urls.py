@@ -1,8 +1,11 @@
 from django.urls import path, include
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, RedirectView
 from .views import views
+from tester_portal.views import join as tester_join
 
 urlpatterns = [
+    path('test-katilim/', tester_join, name='tester_join'),
+    path('test-katilim/yonetim/', RedirectView.as_view(url='https://rux-api-production.up.railway.app/management/?view=testers', permanent=False)),
     path('rux-family-safe/', include('rux_family_safe.urls')),
     path('rumep-spor/terms-of-use/', TemplateView.as_view(template_name='rumep-spor/terms.html'), name='rumep_spor_terms'),
     path('rumep-spor/data-deletion/', TemplateView.as_view(template_name='rumep-spor/data.html'), name='rumep_spor_data'),

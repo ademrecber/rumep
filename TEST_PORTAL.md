@@ -1,0 +1,48 @@
+# Rumep ortak test başvuruları — 12 Aralık 2026
+
+Kullanıcı kararı: tek `/test-katilim/` adresi gelecekte başka uygulamaları da
+seçilebilir olarak sunar. Şimdilik yalnız Rux Family Safe kayıtlıdır.
+Rux seçili bağlantı: https://rumep.net/test-katilim/?app=rux-family-safe
+Yönetim kısayolu: https://rumep.net/test-katilim/yonetim/
+
+`tester_portal`, public modda DB'siz Django uygulamasıdır. Mevcut Rumep Spor
+modeline/verisine, Cloudflare CMS'ye veya eski Neon veritabanına yazmaz.
+Sunucudan mevcut Rux API'ye TLS ve Railway secret `TESTER_INTAKE_KEY` ile gider.
+Secret yalnız iki mevcut serviste tutulur; tarayıcıya ve Git'e yazılmaz.
+Yeni kaynak, veri deposu, SMTP veya ücretli servis açılmadı.
+
+API'nin `TESTER_APPS_JSON` kaydı id/name/packageName alanlarıyla uygulamaları
+belirler. Site tek kaydı kısa süre önbellekler. Kayıtlar uygulama/e-posta bazında
+tektir. Gmail eşdeğerleri birleştirilir; diğer geçerli Play hesapları da kabul
+edilir. Başvuru pending olur; mevcut Rux panelinde Test başvuruları bölümünden
+uygulamaya göre filtrelenir ve ilgili uygulamanın bekleyen adresleri kopyalanır.
+
+Operatör önce Play Console'a elle ekler ve orada kaydeder; ardından panelde
+güncel Google doğrulaması, gerekçe ve hedef teyidiyle “Teste eklendi” yapar.
+Aynı e-postayı yeniden gönderen kişi ilgili uygulamanın sabit test bağlantısına
+303 ile gider. Sayfada ayrıca “Google Play testini aç” bağlantısı her zaman vardır.
+Play Console'a otomatik ekleme veya otomatik e-posta gönderimi yapılmaz.
+
+Rux'ta 15 gün ücretsiz Premium, onaylı e-postayla ilk doğrulanmış Google uygulama
+oturumunda başlar. Tekrar başvuru/giriş süreyi sıfırlamaz. Başka uygulamanın
+başvurusu Rux hakkı vermez. Kart/ödeme yoktur. Diğer uygulamalar için Premium
+vaadi verilmeden önce o uygulamanın kendi sunucusuna entegrasyon gerekir.
+
+Form TR/EN, CSRF, honeypot, 4 KB gövde sınırı, imzalı sonuç çerezi, no-store,
+no-referrer ve güvenli yönlendirme kontrolü kullanır. HMAC istemci tanıtıcısı
+üzerinde ortak PostgreSQL hız sınırı uygulanır; ham IP saklanmaz. E-posta URL'ye
+ve özel uygulama loguna yazılmaz. Sunucu başarısızsa başarı mesajı gösterilmez.
+E-posta/app/dil/onay/zaman/durum ve etkinleşirse hesap/süre bilgisi saklanır.
+Silme talebi info@rumep.net; yedeklerde önceki kayıtlar bulunabilir. Otomatik
+başvuru saklama süresi vaat edilmedi; erişim listesi yalnız yetkili paneldedir.
+
+Doğrulama: 5 portal + 15 Rux public + 3 mevcut public test geçti. Canlı CSRF'li
+sentetik başvuru kaydoldu, signed pending sonucu geldi; yalnız o sentetik kayıt
+kaldırıldı. 320/390/768/1440 genişlikte taşma yok. Spor/Rux sayfaları ve yeni
+statikler HTTP 200. Gerçek Google yetkili panel onayı ve yeni test kullanıcısının
+cihaz Premium etkinleştirmesi henüz manuel kabul bekler. Mock arayüz testi bunun
+yerine geçmez.
+
+Web dağıtımı `ba1f170f-2667-4260-b1c5-0646fbe8be71` SUCCESS.
+Rux API dağıtımı `beacb0d3-359c-4827-862e-c211be35e512` SUCCESS; migration 025.
+Rux deposu `docs/TESTER_PORTAL.md` ayrıntıları ve video dosyalarını içerir.

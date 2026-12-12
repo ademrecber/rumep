@@ -7,6 +7,7 @@
     <p class="intro">{{ ui.hero_text }}</p>
     <div class="actions"><a class="button primary" href="#how">{{ ui.hero_action }}</a><a class="quiet-link" href="{% url 'rux_family_safe:privacy' %}{{ language_query }}">{{ ui.hero_secondary }}</a></div>
     <p class="availability">{{ ui.availability }}</p>
+    <a class="button primary" href="/test-katilim/?app=rux-family-safe{% if language == 'en' %}&amp;lang=en{% endif %}">{% if language == 'en' %}Test with free Premium{% else %}Ücretsiz Premium ile test et{% endif %} ↗</a>
   </div>
   <aside class="connection-panel" aria-labelledby="connection-title">
     <div class="panel-mark"><svg class="icon" aria-hidden="true"><use href="#rux-shield"/></svg></div>

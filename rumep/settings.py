@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'csp',
     'main',
     'rux_family_safe',
+    'tester_portal',
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,52 @@
+{% load static %}<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102622"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="{{ ui.intro }}"><title>{{ ui.form_title }} · Rumep</title>
+  <link rel="stylesheet" href="{% static 'tester-portal/join.css' %}?v=1">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Zm-4 9 3 3 5-6"/></symbol>
+</defs></svg>
+<header class="wrap"><a class="brand" href="/" aria-label="Rumep">rumep<span>lab.</span></a>
+  <nav aria-label="Language / Dil"><a href="{{ tr_url }}" lang="tr" {% if language == 'tr' %}aria-current="page"{% endif %}>TR</a><a href="{{ en_url }}" lang="en" {% if language == 'en' %}aria-current="page"{% endif %}>EN</a></nav>
+</header>
+<main class="wrap layout">
+  <section class="story">
+    <p class="eyebrow"><span class="dot"></span>{{ ui.label }}</p>
+    <h1>{{ ui.title }}<br><em>{{ ui.accent }}</em></h1><p class="intro">{{ ui.intro }}</p>
+    <div class="visual"><div class="orbit"></div><img src="{% static 'tester-portal/family.webp' %}" alt="" width="480" height="320"></div>
+    <ol class="steps"><li><span>01</span><div><strong>{{ ui.step1 }}</strong><p>{{ ui.step1_text }}</p></div></li>
+      <li><span>02</span><div><strong>{{ ui.step2 }}</strong><p>{{ ui.step2_text }}</p></div></li>
+      <li><span>03</span><div><strong>{{ ui.step3 }}</strong><p>{{ ui.step3_text }}</p></div></li></ol>
+  </section>
+  <section class="application" aria-labelledby="form-title">
+    <div class="form-header"><svg class="icon"><use href="#spark"/></svg><span>EARLY ACCESS</span></div>
+    <h2 id="form-title">{{ ui.form_title }}</h2><p class="muted">{{ ui.note }}</p>
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    {% if message %}<div class="notice" role="status"><strong>{{ ui.pending_title }}</strong><p>{{ message }}</p></div>{% endif %}
+    {% if apps %}
+    <form method="post" action="?{% if language == 'en' %}lang=en{% endif %}">
+      {% csrf_token %}
+      <label for="app">{{ ui.app }}</label>
+      <select id="app" name="app" required>{% for item in apps %}<option value="{{ item.id }}" {% if item.id == selected %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select>
+      {% if app.premiumDays %}<div class="benefit"><svg class="icon"><use href="#shield"/></svg><div><strong>{{ ui.free }}</strong><p>{{ ui.free_detail }}</p></div></div>{% endif %}
+      <label for="email">{{ ui.email }}</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="name@gmail.com" value="{{ form.email.value|default_if_none:'' }}" aria-describedby="email-hint">
+      <p id="email-hint" class="hint">{{ ui.email_hint }}</p>
+      <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="consent"><input name="consent" type="checkbox" required {% if form.consent.value %}checked{% endif %}><span>{{ ui.consent }} <a href="#data">{{ ui.privacy }}</a></span></label>
+      <button type="submit">{{ ui.send }}<svg class="icon"><use href="#arrow"/></svg></button>
+    </form>
+    <div class="returning"><strong>{{ ui.already }}</strong><p>{{ ui.already_text }}</p>
+      {% if app %}<a class="play-link" href="{{ app.testUrl }}" rel="noreferrer">{{ ui.test_link }}<svg class="icon"><use href="#arrow"/></svg></a><p class="hint">{{ ui.test_hint }}</p>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+</main>
+<footer class="wrap" id="data"><div><strong>{{ ui.privacy }}</strong><p>{{ ui.data }}</p></div><a href="/">{{ ui.back }} ↗</a></footer>
+</body></html>

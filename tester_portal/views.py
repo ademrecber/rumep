@@ -1,0 +1,82 @@
+from urllib.parse import urlencode
+from django import forms
+from django.core.signing import salted_hmac
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
+from django.utils.cache import patch_cache_control
+from django.views.decorators.http import require_http_methods
+from . import gateway
+from .copy import COPY
+
+
+class ApplicationForm(forms.Form):
+    app = forms.ChoiceField()
+    email = forms.EmailField(max_length=254)
+    consent = forms.BooleanField()
+    website = forms.CharField(required=False, max_length=100)
+
+
+@require_http_methods(['GET', 'POST', 'HEAD'])
+def join(request):
+    language = 'en' if request.GET.get('lang') == 'en' else 'tr'
+    ui = COPY[language]
+    apps, message, error, status = [], '', '', 200
+    try:
+        apps = gateway.applications()
+    except gateway.IntakeUnavailable:
+        error, status = ui['unavailable'], 503
+    oversized = int(request.META.get('CONTENT_LENGTH') or 0) > 4096
+    posted = request.POST if request.method == 'POST' and not oversized else None
+    selected = posted.get('app') if posted is not None else request.GET.get('app')
+    selected = selected or (apps[0]['id'] if apps else '')
+    app = next((a for a in apps if a['id'] == selected), None)
+    form = ApplicationForm(posted)
+    form.fields['app'].choices = [(a['id'], a['name']) for a in apps]
+    if oversized:
+        error, status = ui['invalid'], 413
+    elif request.method == 'POST' and apps:
+        if form.is_valid() and not form.cleaned_data['website']:
+            try:
+                result = gateway.call(payload={
+                    'app': form.cleaned_data['app'], 'email': form.cleaned_data['email'],
+                    'language': language, 'consent': True,
+                    'clientHash': salted_hmac('tester-client-v1', request.META.get('REMOTE_ADDR', ''), algorithm='sha256').hexdigest(),
+                })
+                # Never trust a supplied next= URL or put the email in the redirect.
+                if result.get('status') == 'added' and app and result.get('testUrl') == app['testUrl']:
+                    response = HttpResponseRedirect(app['testUrl'], status=303)
+                    return private(response)
+                if result.get('status') != 'pending':
+                    raise gateway.IntakeUnavailable()
+                target = '/test-katilim/?' + urlencode({'app': selected, 'sent': '1', 'lang': language})
+                response = HttpResponseRedirect(target, status=303)
+                response.set_signed_cookie('rumep_test_receipt', selected, max_age=600,
+                                           secure=True, httponly=True, samesite='Lax')
+                return private(response)
+            except gateway.IntakeLimited:
+                error, status = ui['limited'], 429
+            except gateway.IntakeUnavailable:
+                error, status = ui['error'], 503
+        else:
+            error, status = ui['invalid'], 400
+    sent = request.GET.get('sent') == '1' and request.get_signed_cookie(
+        'rumep_test_receipt', default='', max_age=600) == selected
+    if sent:
+        message = ui['pending']
+    query = urlencode({'app': selected}) if app else ''
+    data = {'ui': ui, 'language': language, 'apps': apps, 'selected': selected, 'app': app,
+            'form': form, 'error': error, 'message': message,
+            'tr_url': '/test-katilim/?' + query, 'en_url': '/test-katilim/?' + query + '&lang=en'}
+    response = render(request, 'tester_portal/join.html', data, status=status)
+    response['Content-Language'] = language
+    return private(response)
+
+
+def private(response):
+    patch_cache_control(response, private=True, no_store=True)
+    response['Referrer-Policy'] = 'no-referrer'
+    response['X-Robots-Tag'] = 'noindex, nofollow'
+    response['X-Frame-Options'] = 'DENY'
+    response['X-Content-Type-Options'] = 'nosniff'
+    response['Content-Security-Policy'] = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; form-action 'self' https://play.google.com; frame-ancestors 'none'; base-uri 'none'"
+    return response
