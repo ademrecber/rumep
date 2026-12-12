@@ -85,3 +85,17 @@ Yeni harita/API/DB/JS veya ücretli kaynak yok. İki yeni görsel lazy-load edil
 boyutları tanımlıdır. 24 web testi geçti; eski placeholder beklentisi yeni
 logo/ekran/test bağlantısı davranışına güncellendi. 320/390/768/1440 px gerçek
 headless Chrome önizlemesinde görseller yüklendi ve yatay taşma bulunmadı.
+
+## 12 Aralık 2026 — Rux tanıtım sayfası
+
+/rux-family-safe/ ve ?lang=en ürün sayfaları onaylı logo, iki telefonlu hero,
+ikonlu işleyiş özeti, uygulama ekran galerisi ve ücretsiz test çağrısıyla yenilendi.
+İngilizce sürüm İngilizce demo ekranları kullanır. Mobil galeri yatay kaydırılır;
+yasal/destek bağlantıları ile hizmet sınırları korunur. Ortak base şablonunun
+başlık ve footer logosu diğer Rux belgelerinde de görünür; belge metinleri değişmedi.
+
+Mevcut onaylı görseller optimize WebP, ekran altı görseller lazy-load; yeni font,
+JS, harita/API, DB veya ücretli kaynak yok. Tek landing_copy sözlüğü iki dili,
+mevcut context ise ortak ekran yollarını belirler. Tüm kaynaklar 300 satır altında.
+24 web testi geçti. Her iki dilde 320/390/768/1440 px gerçek headless Chrome
+kontrollerinde eksik görsel/ikon veya yatay sayfa taşması yok.

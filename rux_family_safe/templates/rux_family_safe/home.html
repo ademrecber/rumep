@@ -1,37 +1,46 @@
 {% extends 'rux_family_safe/base.html' %}
+{% load static %}
+{% block body_class %}product-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'rux-family-safe/product.css' %}?v=1">{% endblock %}
 {% block content %}
-<section class="hero wrap" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <span class="eyebrow">RUX FAMILY SAFE</span>
-    <h1 id="hero-title">{{ ui.hero_title }}<br><em>{{ ui.hero_accent }}</em></h1>
+<section class="product-hero wrap" aria-labelledby="hero-title">
+  <div class="product-copy">
+    <span class="product-badge"><span aria-hidden="true"></span>{{ landing.badge }}</span>
+    <h1 id="hero-title">{{ landing.hero_title }}<br><em>{{ landing.hero_accent }}</em></h1>
     <p class="intro">{{ ui.hero_text }}</p>
-    <div class="actions"><a class="button primary" href="#how">{{ ui.hero_action }}</a><a class="quiet-link" href="{% url 'rux_family_safe:privacy' %}{{ language_query }}">{{ ui.hero_secondary }}</a></div>
-    <p class="availability">{{ ui.availability }}</p>
-    <a class="button primary" href="/test-katilim/?app=rux-family-safe{% if language == 'en' %}&amp;lang=en{% endif %}">{% if language == 'en' %}Test with free Premium{% else %}Ücretsiz Premium ile test et{% endif %} ↗</a>
-  </div>
-  <aside class="connection-panel" aria-labelledby="connection-title">
-    <div class="panel-mark"><svg class="icon" aria-hidden="true"><use href="#rux-shield"/></svg></div>
-    <span class="eyebrow">{{ ui.aside_label }}</span>
-    <h2 id="connection-title">{{ ui.aside_title }}</h2>
-    <p>{{ ui.aside_text }}</p>
-    <div class="flow">
-      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pulse"/></svg></span><div><h3>{{ ui.flow_1 }}</h3><p>{{ ui.flow_1_text }}</p></div></div>
-      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pin"/></svg></span><div><h3>{{ ui.flow_2 }}</h3><p>{{ ui.flow_2_text }}</p></div></div>
-      <div><span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#rux-map"/></svg></span><div><h3>{{ ui.flow_3 }}</h3><p>{{ ui.flow_3_text }}</p></div></div>
+    <div class="actions">
+      <a class="button primary" href="{% url 'tester_join' %}?app=rux-family-safe{% if language == 'en' %}&amp;lang=en{% endif %}">{{ landing.test_action }}<svg class="icon" aria-hidden="true"><use href="#rux-arrow"/></svg></a>
+      <a class="product-explore" href="#how">{{ landing.explore }} <span aria-hidden="true">↓</span></a>
     </div>
-  </aside>
+    <p class="product-hint">{{ landing.test_hint }}</p>
+  </div>
+  <div class="product-art">
+    <div class="product-orbit" aria-hidden="true"></div>
+    <img class="product-phone phone-back" src="{% static group_screen %}" width="460" height="997" alt="{{ landing.group_alt }}" decoding="async">
+    <img class="product-phone phone-front" src="{% static home_screen %}" width="460" height="997" alt="{{ landing.home_alt }}" fetchpriority="high" decoding="async">
+    <div class="circle-label"><svg class="icon" aria-hidden="true"><use href="#rux-people"/></svg><div><strong>{{ landing.visual_label }}</strong><span>{{ landing.visual_detail }}</span></div></div>
+    <p class="art-caption">{{ landing.demo }}</p>
+  </div>
+</section>
+<section class="connection-steps wrap" aria-label="{{ ui.aside_title }}">
+  <div><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pulse"/></svg></span><div><h2>{{ ui.flow_1 }}</h2><p>{{ ui.flow_1_text }}</p></div></div>
+  <div><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pin"/></svg></span><div><h2>{{ ui.flow_2 }}</h2><p>{{ ui.flow_2_text }}</p></div></div>
+  <div><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#rux-map"/></svg></span><div><h2>{{ ui.flow_3 }}</h2><p>{{ ui.flow_3_text }}</p></div></div>
 </section>
 <section id="how" class="section wrap" aria-labelledby="features-title">
-  <span class="eyebrow">{{ ui.features_label }}</span><h2 id="features-title">{{ ui.features_title }}</h2>
-  <div class="features">
-    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-people"/></svg></span><h3>{{ ui.feature_1 }}</h3><p>{{ ui.feature_1_text }}</p></article>
-    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-map"/></svg></span><h3>{{ ui.feature_2 }}</h3><p>{{ ui.feature_2_text }}</p></article>
-    <article><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-check"/></svg></span><h3>{{ ui.feature_3 }}</h3><p>{{ ui.feature_3_text }}</p></article>
+  <div class="product-section-head"><div><span class="eyebrow">{{ landing.screens_label }}</span><h2 id="features-title">{{ landing.screens_title }}</h2></div><p>{{ landing.screens_text }}</p></div>
+  <div class="product-screens">
+    <article><div class="screen-copy"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-people"/></svg></span><h3>{{ landing.screen_1_title }}</h3><p>{{ ui.feature_1_text }}</p></div><div class="screen-stage"><img src="{% static group_screen %}" width="460" height="997" alt="{{ landing.group_alt }}" loading="lazy" decoding="async"></div></article>
+    <article><div class="screen-copy"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-pulse"/></svg></span><h3>{{ landing.screen_2_title }}</h3><p>{{ ui.feature_2_text }}</p></div><div class="screen-stage"><img src="{% static home_screen %}" width="460" height="997" alt="{{ landing.home_alt }}" loading="lazy" decoding="async"></div></article>
+    <article><div class="screen-copy"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#rux-check"/></svg></span><h3>{{ landing.screen_3_title }}</h3><p>{{ ui.feature_3_text }}</p></div><div class="screen-stage"><img src="{% static help_screen %}" width="460" height="997" alt="{{ landing.help_alt }}" loading="lazy" decoding="async"></div></article>
   </div>
 </section>
-<section class="section wrap"><div class="safety-note"><svg class="icon" aria-hidden="true"><use href="#rux-info"/></svg><div><h2>{{ ui.safety_title }}</h2><p>{{ ui.safety_text }}</p><a class="quiet-link" href="{% url 'rux_family_safe:support' %}{{ language_query }}">{{ ui.support }}</a></div></div></section>
+<section class="product-invite wrap" aria-labelledby="invite-title">
+  <img src="{% static 'rux-family-safe/family.webp' %}" width="440" height="300" alt="" loading="lazy" decoding="async">
+  <div><span class="eyebrow">{{ landing.cta_label }}</span><h2 id="invite-title">{{ landing.cta_title }}</h2><p>{{ landing.cta_text }}</p><a class="button primary" href="{% url 'tester_join' %}?app=rux-family-safe{% if language == 'en' %}&amp;lang=en{% endif %}">{{ landing.test_action }}<svg class="icon" aria-hidden="true"><use href="#rux-arrow"/></svg></a><p class="product-hint">{{ landing.cta_note }}</p></div>
+</section>
 <section class="section wrap" aria-labelledby="documents-title">
-  <span class="eyebrow">{{ ui.legal }}</span><h2 id="documents-title">{{ ui.documents_title }}</h2>
+  <span class="eyebrow">{{ ui.legal }}</span><h2 id="documents-title">{{ landing.trust_title }}</h2>
   <div class="document-links">
     <a href="{% url 'rux_family_safe:privacy' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-shield"/></svg><h3>{{ ui.privacy }}</h3><p>{{ ui.privacy_description }}</p></a>
     <a href="{% url 'rux_family_safe:terms' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-file"/></svg><h3>{{ ui.terms }}</h3><p>{{ ui.terms_description }}</p></a>
@@ -39,4 +48,5 @@
     <a href="{% url 'rux_family_safe:deletion' %}{{ language_query }}"><svg class="icon" aria-hidden="true"><use href="#rux-trash"/></svg><h3>{{ ui.deletion }}</h3><p>{{ ui.deletion_description }}</p></a>
   </div>
 </section>
+<section class="wrap product-safety"><svg class="icon" aria-hidden="true"><use href="#rux-info"/></svg><div><h2>{{ ui.safety_title }}</h2><p>{{ ui.safety_text }}</p></div></section>
 {% endblock %}

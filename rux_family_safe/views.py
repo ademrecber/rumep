@@ -13,6 +13,7 @@ from .content_en import DOCUMENTS as EN
 from .copy import UI
 from .forms import DeletionRequestForm
 from .request_limits import reserve_request
+from .landing_copy import LANDING
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,14 @@ def context(request, document):
 @require_http_methods(['GET', 'HEAD'])
 def page(request, document):
     template = 'home' if document == 'home' else 'document'
-    response = render(request, f'rux_family_safe/{template}.html', context(request, document))
+    data = context(request, document)
+    if document == 'home':
+        data['landing'] = LANDING[data['language']]
+        lang = data['language']
+        data['home_screen'] = 'rux-family-safe/home-screen.webp' if lang == 'tr' else 'rux-family-safe/screen-home-en.webp'
+        data['group_screen'] = f'rux-family-safe/screen-group-{lang}.webp'
+        data['help_screen'] = f'rux-family-safe/screen-help-{lang}.webp'
+    response = render(request, f'rux_family_safe/{template}.html', data)
     response['Content-Language'] = 'en' if request.GET.get('lang') == 'en' else 'tr'
     patch_cache_control(response, public=True, max_age=300)
     return response

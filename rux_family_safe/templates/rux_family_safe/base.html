@@ -14,13 +14,14 @@
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ canonical }}">
   {% include 'main/favicon.html' %}
-  <link rel="stylesheet" href="{% static 'rux-family-safe/site.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'rux-family-safe/site.css' %}?v=2">
+  {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 {% include 'rux_family_safe/icons.html' %}
 <a class="skip" href="#content">{{ ui.skip }}</a>
 <header class="site-header wrap">
-  <a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}">Rux<span>Family Safe</span></a>
+  <a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}"><img src="{% static 'rux-family-safe/app-icon.webp' %}" width="42" height="42" alt="">Rux<span>Family Safe</span></a>
   <nav aria-label="{{ ui.home }}">
     <a href="/">Rumep</a>
     <a href="{% url 'rux_family_safe:home' %}{{ language_query }}#how">{{ ui.discover }}</a>
@@ -33,7 +34,7 @@
 </header>
 <main id="content">{% block content %}{% endblock %}</main>
 <footer class="site-footer wrap">
-  <div><a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}">Rux<span>Family Safe</span></a><p>{{ ui.footer }}</p></div>
+  <div><a class="wordmark" href="{% url 'rux_family_safe:home' %}{{ language_query }}"><img src="{% static 'rux-family-safe/app-icon.webp' %}" width="42" height="42" alt="" loading="lazy">Rux<span>Family Safe</span></a><p>{{ ui.footer }}</p></div>
   <nav aria-label="{{ ui.legal }}">
     <a href="{% url 'rux_family_safe:privacy' %}{{ language_query }}">{{ ui.privacy }}</a>
     <a href="{% url 'rux_family_safe:terms' %}{{ language_query }}">{{ ui.terms }}</a>

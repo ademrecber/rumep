@@ -30,9 +30,10 @@ em { font-style: normal; color: var(--mint); }
 .skip:focus { top: 12px; }
 .site-header { display: flex; align-items: center; justify-content: space-between;
   min-height: 100px; gap: 28px; border-bottom: 1px solid var(--line); }
-.wordmark { display: inline-flex; gap: 10px; align-items: baseline; font-size: 1.8rem;
+.wordmark { display: inline-flex; gap: 10px; align-items: center; font-size: 1.8rem;
   letter-spacing: -.06em; font-weight: 700; color: var(--mint); white-space: nowrap; }
 .wordmark span { color: var(--ink); font-size: 1rem; font-weight: 500; letter-spacing: -.025em; }
+.wordmark > img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: .9rem; }
 .site-header nav > a { color: var(--muted); }
 .site-header nav > a:hover { color: var(--mint); }
