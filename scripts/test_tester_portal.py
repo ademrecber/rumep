@@ -24,6 +24,8 @@ class PortalTests(SimpleTestCase):
         self.client = Client()
         self.url = '/test-katilim/'
         self.data = {'app': APP['id'], 'email': 'tester@example.com', 'consent': 'on', 'website': ''}
+        with patch('tester_portal.gateway.applications', return_value=[APP]):
+            self.client.get(self.url)
 
     def test_get_is_public_bilingual_and_db_free(self, apps):
         with patch.object(DatabaseWrapper, 'cursor', side_effect=AssertionError('No DB')):
@@ -76,6 +78,19 @@ class PortalTests(SimpleTestCase):
         with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': other['testUrl']}) as call:
             self.assertEqual(self.client.post(self.url, {**self.data, 'app': other['id']}).url, other['testUrl'])
             self.assertEqual(call.call_args.kwargs['payload']['app'], other['id'])
+
+    def test_client_identity_is_signed_and_distinct_even_behind_same_proxy(self, apps):
+        other = Client()
+        other.get(self.url)
+        self.assertNotEqual(self.client.cookies['rumep_test_client'].value,
+                            other.cookies['rumep_test_client'].value)
+        with patch('tester_portal.gateway.call', return_value={'status': 'pending'}) as call:
+            self.client.post(self.url, self.data, REMOTE_ADDR='100.64.0.1')
+            first = call.call_args.kwargs['payload']['clientHash']
+            other.post(self.url, self.data, REMOTE_ADDR='100.64.0.1')
+            self.assertNotEqual(first, call.call_args.kwargs['payload']['clientHash'])
+            self.client.cookies['rumep_test_client'] = 'tampered'
+            self.assertEqual(self.client.post(self.url, self.data).status_code, 400)
 
 
 if __name__ == '__main__':

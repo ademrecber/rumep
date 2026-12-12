@@ -46,3 +46,11 @@ yerine geçmez.
 Web dağıtımı `ba1f170f-2667-4260-b1c5-0646fbe8be71` SUCCESS.
 Rux API dağıtımı `beacb0d3-359c-4827-862e-c211be35e512` SUCCESS; migration 025.
 Rux deposu `docs/TESTER_PORTAL.md` ayrıntıları ve video dosyalarını içerir.
+
+Proxy compatibility: rate identity uses a seven-day signed, HttpOnly browser
+cookie, HMACed server-side, not REMOTE_ADDR (which Railway may share). Raw IP is
+not collected for this intake. This is a browser throttle, not proof of identity;
+new cookies can reset it, so the persistent global quota and honeypot remain.
+6 portal + 15 Rux + 3 public tests passed, including two clients behind the same
+proxy and rejection of a tampered cookie. Public TR/EN notices explain the cookie
+and pseudonymous counter. Other apps and legacy data remain separate.

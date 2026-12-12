@@ -1,4 +1,5 @@
 from urllib.parse import urlencode
+from uuid import uuid4
 from django import forms
 from django.core.signing import salted_hmac
 from django.http import HttpResponseRedirect
@@ -20,6 +21,10 @@ class ApplicationForm(forms.Form):
 def join(request):
     language = 'en' if request.GET.get('lang') == 'en' else 'tr'
     ui = COPY[language]
+    client_key = request.get_signed_cookie('rumep_test_client', default='', max_age=604800)
+    new_client = not client_key
+    if new_client:
+        client_key = uuid4().hex
     apps, message, error, status = [], '', '', 200
     try:
         apps = gateway.applications()
@@ -35,12 +40,12 @@ def join(request):
     if oversized:
         error, status = ui['invalid'], 413
     elif request.method == 'POST' and apps:
-        if form.is_valid() and not form.cleaned_data['website']:
+        if form.is_valid() and not form.cleaned_data['website'] and not new_client:
             try:
                 result = gateway.call(payload={
                     'app': form.cleaned_data['app'], 'email': form.cleaned_data['email'],
                     'language': language, 'consent': True,
-                    'clientHash': salted_hmac('tester-client-v1', request.META.get('REMOTE_ADDR', ''), algorithm='sha256').hexdigest(),
+                    'clientHash': salted_hmac('tester-client-v1', client_key, algorithm='sha256').hexdigest(),
                 })
                 # Never trust a supplied next= URL or put the email in the redirect.
                 if result.get('status') == 'added' and app and result.get('testUrl') == app['testUrl']:
@@ -69,6 +74,9 @@ def join(request):
             'tr_url': '/test-katilim/?' + query, 'en_url': '/test-katilim/?' + query + '&lang=en'}
     response = render(request, 'tester_portal/join.html', data, status=status)
     response['Content-Language'] = language
+    if new_client:
+        response.set_signed_cookie('rumep_test_client', client_key, max_age=604800,
+                                   secure=True, httponly=True, samesite='Lax')
     return private(response)
 
 
