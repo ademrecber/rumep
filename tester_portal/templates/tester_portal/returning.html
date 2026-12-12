@@ -1,0 +1,15 @@
+<section class="application returning" id="check" aria-labelledby="return-title">
+  <div class="form-header"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span>{% if sent %}{{ ui.received_label }}{% else %}{{ ui.return_label }}{% endif %}</span></div>
+  <h2 id="return-title">{% if sent %}{{ ui.return_saved_title }}{% else %}{{ ui.return_title }}{% endif %}</h2><p class="return-intro">{{ ui.return_text }}</p>
+  {% if error and checking %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  {% if check_result == 'pending' %}<p class="notice" role="status">{{ ui.check_pending }}</p>{% elif check_result == 'not_found' %}<p class="notice error" role="status">{{ ui.check_missing }}</p>{% endif %}
+  {% if apps %}<form method="post" action="?{% if language == 'en' %}lang=en{% endif %}#check">
+    {% csrf_token %}<input type="hidden" name="intent" value="check">
+    {% include 'tester_portal/app_field.html' with field_id='check-app' label=ui.check_app %}
+    {% include 'tester_portal/email_field.html' with field_id='check-email' field=check_form.email label=ui.check_email %}
+    <div class="trap" aria-hidden="true"><label for="check-website">Website</label><input id="check-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="check-button">{{ ui.check_action }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="hint">{{ ui.check_hint }}</p>
+  </form>{% endif %}
+  {% if app %}<div class="download-area"><h3>{{ ui.download_title }}</h3><p>{{ ui.download_text }}</p><a class="download-button" href="{{ app.testUrl }}" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>{{ ui.download }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><p class="hint">{{ ui.download_wait }}</p></div>{% endif %}
+</section>

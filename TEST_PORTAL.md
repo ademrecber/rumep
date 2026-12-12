@@ -73,3 +73,26 @@ missing/wrong tokens and stale null origins remain unable to write.
 existing24. Native browser success after deployment is checked separately using
 only a synthetic application, which is then removed by exact identifier.
 Reference: https://docs.djangoproject.com/en/5.2/ref/csrf/#removing-the-referer-header
+
+## 12 December — Separate application receipt and returning applicant panels
+
+Desktop now shows first-time application and returning-applicant status/download
+panels side by side; mobile stacks them. A successful submission replaces the
+registration form with a large receipt/next-steps explanation and scrolls to the
+status panel. The signed app-only receipt persists seven days for this browser;
+it is presentation state, never authorization. An explicit different-email link
+can reopen the registration form. Text asks users to check occasionally, explains
+manual addition/no automatic email, and labels the external CTA “Play Store’da indir”.
+Google's test page still requires joining the test before installation.
+
+Returning status checks call the existing scoped intake via a new /check method.
+They never enroll an unknown email or reset consent, application timestamps or
+Premium expiry. Pending and not-found outcomes are explicit; added redirects303
+to that app's allowlisted test URL. A missing lookup clears a stale receipt.
+Shared app/email fields avoid duplicate form code. The same CSRF, signed browser
+identity, quota, registry and privacy safeguards remain. No polling or new service.
+
+30 website tests passed, including success hiding the form, retained receipt,
+checking without consent/reapplication, missing lookup and approved redirect.
+Localized320/390/768/1440 browser fixture layouts/submit/pending checks passed;
+transport in that fixture is mocked and creates no real applicants.

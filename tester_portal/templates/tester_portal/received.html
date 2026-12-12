@@ -1,0 +1,7 @@
+<section class="application received" aria-labelledby="received-title" role="status">
+  <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg></span>
+  <p class="eyebrow">{{ ui.received_label }}</p><h2 id="received-title">{{ ui.pending_title }}</h2>
+  <p class="received-intro">{{ ui.pending }}</p>
+  <div class="next-step"><h3>{{ ui.received_next }}</h3><p>{{ ui.received_explain }}</p><p>{{ ui.received_check }}</p></div>
+  <a class="secondary-link" href="?app={{ selected }}&amp;new=1{% if language == 'en' %}&amp;lang=en{% endif %}#apply">{{ ui.other_email }}</a>
+</section>

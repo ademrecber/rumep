@@ -1,6 +1,5 @@
 from urllib.parse import urlencode
 from uuid import uuid4
-from django import forms
 from django.core.signing import salted_hmac
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
@@ -8,13 +7,7 @@ from django.utils.cache import patch_cache_control
 from django.views.decorators.http import require_http_methods
 from . import gateway
 from .copy import COPY
-
-
-class ApplicationForm(forms.Form):
-    app = forms.ChoiceField()
-    email = forms.EmailField(max_length=254)
-    consent = forms.BooleanField()
-    website = forms.CharField(required=False, max_length=100)
+from .forms import ParticipationForm
 
 
 @require_http_methods(['GET', 'POST', 'HEAD'])
@@ -25,7 +18,7 @@ def join(request, csrf_failed=False):
     new_client = not client_key
     if new_client:
         client_key = uuid4().hex
-    apps, message, error, status = [], '', '', 200
+    apps, error, status = [], '', 200
     try:
         apps = gateway.applications()
     except gateway.IntakeUnavailable:
@@ -35,50 +28,66 @@ def join(request, csrf_failed=False):
     selected = posted.get('app') if posted is not None else request.GET.get('app')
     selected = selected or (apps[0]['id'] if apps else '')
     app = next((a for a in apps if a['id'] == selected), None)
-    form = ApplicationForm(posted)
-    form.fields['app'].choices = [(a['id'], a['name']) for a in apps]
+    intent = posted.get('intent', 'apply') if posted is not None else 'apply'
+    checking = intent == 'check'
+    form = ParticipationForm(posted, apps=apps, checking=checking)
+    check_result = ''
     if csrf_failed:
         error, status = ui['csrf_refresh'], 403
     elif oversized:
         error, status = ui['invalid'], 413
     elif request.method == 'POST' and apps:
-        if form.is_valid() and not form.cleaned_data['website'] and not new_client:
+        if intent in ('apply', 'check') and form.is_valid() and not form.cleaned_data['website'] and not new_client:
             try:
-                result = gateway.call(payload={
+                payload = {
                     'app': form.cleaned_data['app'], 'email': form.cleaned_data['email'],
-                    'language': language, 'consent': True,
+                    'language': language,
                     'clientHash': salted_hmac('tester-client-v1', client_key, algorithm='sha256').hexdigest(),
-                })
+                }
+                if not checking:
+                    payload['consent'] = True
+                result = gateway.call('/check' if checking else '', payload=payload)
                 # Never trust a supplied next= URL or put the email in the redirect.
                 if result.get('status') == 'added' and app and result.get('testUrl') == app['testUrl']:
                     response = HttpResponseRedirect(app['testUrl'], status=303)
                     return private(response)
-                if result.get('status') != 'pending':
+                if checking and result.get('status') in ('pending', 'not_found'):
+                    check_result = result['status']
+                elif result.get('status') != 'pending':
                     raise gateway.IntakeUnavailable()
-                target = '/test-katilim/?' + urlencode({'app': selected, 'sent': '1', 'lang': language})
-                response = HttpResponseRedirect(target, status=303)
-                response.set_signed_cookie('rumep_test_receipt', selected, max_age=600,
-                                           secure=True, httponly=True, samesite='Lax')
-                return private(response)
+                else:
+                    target = '/test-katilim/?' + urlencode({'app': selected, 'sent': '1', 'lang': language}) + '#check'
+                    response = HttpResponseRedirect(target, status=303)
+                    response.set_signed_cookie('rumep_test_receipt', selected, max_age=604800,
+                                               secure=True, httponly=True, samesite='Lax')
+                    return private(response)
             except gateway.IntakeLimited:
                 error, status = ui['limited'], 429
             except gateway.IntakeUnavailable:
                 error, status = ui['error'], 503
         else:
             error, status = ui['invalid'], 400
-    sent = not error and request.GET.get('sent') == '1' and request.get_signed_cookie(
-        'rumep_test_receipt', default='', max_age=600) == selected
-    if sent:
-        message = ui['pending']
+    sent = (request.get_signed_cookie('rumep_test_receipt', default='', max_age=604800) == selected
+            and request.GET.get('new') != '1') or check_result == 'pending'
+    if check_result == 'not_found' or (error and not checking):
+        sent = False
     query = urlencode({'app': selected}) if app else ''
     data = {'ui': ui, 'language': language, 'apps': apps, 'selected': selected, 'app': app,
-            'form': form, 'error': error, 'message': message,
+            'form': form if not checking else ParticipationForm(apps=apps),
+            'check_form': form if checking else ParticipationForm(apps=apps, checking=True),
+            'checking': checking, 'check_result': check_result, 'sent': sent,
+            'error': error,
             'tr_url': '/test-katilim/?' + query, 'en_url': '/test-katilim/?' + query + '&lang=en'}
     response = render(request, 'tester_portal/join.html', data, status=status)
     response['Content-Language'] = language
     if new_client:
         response.set_signed_cookie('rumep_test_client', client_key, max_age=604800,
                                    secure=True, httponly=True, samesite='Lax')
+    if check_result == 'pending':
+        response.set_signed_cookie('rumep_test_receipt', selected, max_age=604800,
+                                   secure=True, httponly=True, samesite='Lax')
+    elif check_result == 'not_found':
+        response.delete_cookie('rumep_test_receipt', samesite='Lax')
     return private(response)
 
 

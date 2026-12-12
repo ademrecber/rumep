@@ -1,0 +1,14 @@
+<section class="application" id="apply" aria-labelledby="form-title">
+  <div class="form-header"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>{{ ui.apply_label }}</span></div>
+  <h2 id="form-title">{{ ui.form_title }}</h2><p class="muted">{{ ui.note }}</p>
+  {% if error and not checking %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  {% if apps %}<form method="post" action="?{% if language == 'en' %}lang=en{% endif %}">
+    {% csrf_token %}<input type="hidden" name="intent" value="apply">
+    {% include 'tester_portal/app_field.html' with field_id='app' %}
+    {% if app.premiumDays %}<div class="benefit"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><div><strong>{{ ui.free }}</strong><p>{{ ui.free_detail }}</p></div></div>{% endif %}
+    {% include 'tester_portal/email_field.html' with field_id='email' field=form.email label=ui.email %}
+    <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="consent"><input name="consent" type="checkbox" required {% if form.consent.value %}checked{% endif %}><span>{{ ui.consent }} <a href="#data">{{ ui.privacy }}</a></span></label>
+    <button type="submit">{{ ui.send }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </form>{% endif %}
+</section>

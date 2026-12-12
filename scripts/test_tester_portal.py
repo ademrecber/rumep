@@ -46,6 +46,9 @@ class PortalTests(SimpleTestCase):
             self.assertNotIn('tester@example.com', r.url)
             self.assertEqual(len(call.call_args.kwargs['payload']['clientHash']), 64)
             self.assertContains(self.client.get(r.url), 'Başvurun alındı.')
+            self.assertNotContains(self.client.get(r.url), 'value="apply"')
+            self.assertContains(self.client.get(self.url), 'Başvurun alındı.')
+            self.assertContains(self.client.get(self.url), 'value="check"')
         with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': APP['testUrl']}):
             r = self.client.post(self.url, self.data)
             self.assertEqual(r.status_code, 303)
@@ -91,6 +94,34 @@ class PortalTests(SimpleTestCase):
             self.assertNotEqual(first, call.call_args.kwargs['payload']['clientHash'])
             self.client.cookies['rumep_test_client'] = 'tampered'
             self.assertEqual(self.client.post(self.url, self.data).status_code, 400)
+
+    def test_returning_lookup_does_not_require_reapplying_or_consent(self, apps):
+        data = {**self.data, 'intent': 'check'}
+        data.pop('consent')
+        with patch('tester_portal.gateway.call', return_value={'status': 'pending'}) as call:
+            r = self.client.post(self.url, data)
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'test listesine eklenmeyi bekliyor')
+            self.assertNotContains(r, 'value="apply"')
+            self.assertEqual(call.call_args.args[0], '/check')
+            self.assertNotIn('consent', call.call_args.kwargs['payload'])
+
+    def test_unknown_lookup_prompts_registration_but_never_submits_one(self, apps):
+        with patch('tester_portal.gateway.call', return_value={'status': 'not_found'}) as call:
+            r = self.client.post(self.url, {**self.data, 'intent': 'check'})
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'başvuru bulunamadı')
+            self.assertEqual(r.cookies['rumep_test_receipt']['max-age'], 0)
+            self.assertContains(r, 'value="apply"')
+            self.assertEqual(call.call_args.args[0], '/check')
+            self.assertEqual(call.call_count, 1)
+
+    def test_added_lookup_redirects_to_matching_test_link(self, apps):
+        with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': APP['testUrl']}) as call:
+            r = self.client.post(self.url, {**self.data, 'intent': 'check'})
+            self.assertEqual(r.status_code, 303)
+            self.assertEqual(r.url, APP['testUrl'])
+            self.assertEqual(call.call_args.args[0], '/check')
 
 
 if __name__ == '__main__':
