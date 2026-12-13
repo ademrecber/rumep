@@ -14,7 +14,8 @@ django.setup()
 from django.test import Client, SimpleTestCase
 
 APP = {'id': 'rux-family-safe', 'name': 'Rux Family Safe', 'premiumDays': 15,
-       'testUrl': 'https://play.google.com/apps/testing/net.rumep.ruxfamilysafe'}
+       'testUrl': 'https://play.google.com/apps/testing/net.rumep.ruxfamilysafe',
+       'storeUrl': 'https://play.google.com/store/apps/details?id=net.rumep.ruxfamilysafe'}
 
 
 @patch('tester_portal.gateway.applications', return_value=[APP])

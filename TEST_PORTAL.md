@@ -96,3 +96,5 @@ identity, quota, registry and privacy safeguards remain. No polling or new servi
 checking without consent/reapplication, missing lookup and approved redirect.
 Localized320/390/768/1440 browser fixture layouts/submit/pending checks passed;
 transport in that fixture is mocked and creates no real applicants.
+
+13 December: download CTA and approved-application redirects use the registered storeUrl (Google Play store/apps/details?id=net.rumep.ruxfamilysafe), per user decision. Test opt-in metadata stays separate; both languages explain direct installation. Store URL is server-validated. 31 website tests passed.

@@ -49,7 +49,7 @@ def join(request, csrf_failed=False):
                 result = gateway.call('/check' if checking else '', payload=payload)
                 # Never trust a supplied next= URL or put the email in the redirect.
                 if result.get('status') == 'added' and app and result.get('testUrl') == app['testUrl']:
-                    response = HttpResponseRedirect(app['testUrl'], status=303)
+                    response = HttpResponseRedirect(app['storeUrl'], status=303)
                     return private(response)
                 if checking and result.get('status') in ('pending', 'not_found'):
                     check_result = result['status']

@@ -43,7 +43,7 @@ def applications():
         for app in apps:
             if not re.fullmatch(r'[a-z0-9-]{2,60}', app.get('id', '')):
                 raise IntakeUnavailable()
-            if not valid_test_url(app.get('testUrl', '')):
+            if not valid_test_url(app.get('testUrl', '')) or not valid_store_url(app.get('storeUrl', '')):
                 raise IntakeUnavailable()
         cache.set('tester_portal_apps_v1', apps, 300)
     return apps
@@ -52,4 +52,10 @@ def applications():
 def valid_test_url(url):
     return isinstance(url, str) and re.fullmatch(
         r'https://play\.google\.com/apps/testing/[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*){2,8}', url
+    ) is not None
+
+
+def valid_store_url(url):
+    return isinstance(url, str) and re.fullmatch(
+        r'https://play\.google\.com/store/apps/details\?id=[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*){2,8}', url
     ) is not None

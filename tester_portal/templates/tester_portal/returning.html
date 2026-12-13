@@ -11,5 +11,5 @@
     <button type="submit" class="check-button">{{ ui.check_action }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     <p class="hint">{{ ui.check_hint }}</p>
   </form>{% endif %}
-  {% if app %}<div class="download-area"><h3>{{ ui.download_title }}</h3><p>{{ ui.download_text }}</p><a class="download-button" href="{{ app.testUrl }}" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>{{ ui.download }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><p class="hint">{{ ui.download_wait }}</p></div>{% endif %}
+  {% if app %}<div class="download-area"><h3>{{ ui.download_title }}</h3><p>{{ ui.download_text }}</p><a class="download-button" href="{{ app.storeUrl }}" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>{{ ui.download }}<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><p class="hint">{{ ui.download_wait }}</p></div>{% endif %}
 </section>

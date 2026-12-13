@@ -15,7 +15,8 @@ from django.db.backends.dummy.base import DatabaseWrapper
 from tester_portal import gateway
 
 APP = {'id': 'rux-family-safe', 'name': 'Rux Family Safe', 'premiumDays': 15,
-       'testUrl': 'https://play.google.com/apps/testing/net.rumep.ruxfamilysafe'}
+       'testUrl': 'https://play.google.com/apps/testing/net.rumep.ruxfamilysafe',
+       'storeUrl': 'https://play.google.com/store/apps/details?id=net.rumep.ruxfamilysafe'}
 
 
 @patch('tester_portal.gateway.applications', return_value=[APP])
@@ -33,7 +34,8 @@ class PortalTests(SimpleTestCase):
                 r = self.client.get(self.url, {'lang': lang, 'app': APP['id']})
                 self.assertEqual(r.status_code, 200)
                 self.assertIn(f'<html lang="{lang}">', r.content.decode())
-                self.assertContains(r, APP['testUrl'])
+                self.assertContains(r, APP['storeUrl'])
+                self.assertNotContains(r, 'href="' + APP['testUrl'] + '"')
                 self.assertContains(r, '15')
                 self.assertNotContains(r, '<script')
                 self.assertIn('no-store', r['Cache-Control'])
@@ -52,7 +54,7 @@ class PortalTests(SimpleTestCase):
         with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': APP['testUrl']}):
             r = self.client.post(self.url, self.data)
             self.assertEqual(r.status_code, 303)
-            self.assertEqual(r.url, APP['testUrl'])
+            self.assertEqual(r.url, APP['storeUrl'])
         self.assertNotContains(Client().get(self.url + '?app=rux-family-safe&sent=1'), 'Başvurun alındı.')
 
     def test_csrf_and_payload_validation(self, apps):
@@ -72,14 +74,15 @@ class PortalTests(SimpleTestCase):
 
     def test_application_scope_is_selected_and_escaped(self, apps):
         other = {**APP, 'id': 'another-app', 'name': '<Another>', 'premiumDays': 0,
-                 'testUrl': 'https://play.google.com/apps/testing/net.example.another'}
+                 'testUrl': 'https://play.google.com/apps/testing/net.example.another',
+                 'storeUrl': 'https://play.google.com/store/apps/details?id=net.example.another'}
         apps.return_value = [APP, other]
         r = self.client.get(self.url + '?app=another-app')
         self.assertContains(r, '&lt;Another&gt;')
-        self.assertContains(r, other['testUrl'])
+        self.assertContains(r, other['storeUrl'])
         self.assertNotContains(r, '15 gün ücretsiz Premium')
         with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': other['testUrl']}) as call:
-            self.assertEqual(self.client.post(self.url, {**self.data, 'app': other['id']}).url, other['testUrl'])
+            self.assertEqual(self.client.post(self.url, {**self.data, 'app': other['id']}).url, other['storeUrl'])
             self.assertEqual(call.call_args.kwargs['payload']['app'], other['id'])
 
     def test_client_identity_is_signed_and_distinct_even_behind_same_proxy(self, apps):
@@ -120,8 +123,13 @@ class PortalTests(SimpleTestCase):
         with patch('tester_portal.gateway.call', return_value={'status': 'added', 'testUrl': APP['testUrl']}) as call:
             r = self.client.post(self.url, {**self.data, 'intent': 'check'})
             self.assertEqual(r.status_code, 303)
-            self.assertEqual(r.url, APP['testUrl'])
+            self.assertEqual(r.url, APP['storeUrl'])
             self.assertEqual(call.call_args.args[0], '/check')
+
+    def test_store_link_validation_rejects_foreign_hosts_and_extra_parameters(self, apps):
+        self.assertTrue(gateway.valid_store_url(APP['storeUrl']))
+        for url in ['https://evil.invalid/', APP['storeUrl'] + '&next=evil', APP['testUrl']]:
+            self.assertFalse(gateway.valid_store_url(url))
 
 
 if __name__ == '__main__':
